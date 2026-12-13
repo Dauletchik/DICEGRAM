@@ -1,23 +1,20 @@
-here// main.js: переключение модалок и тосты
-// Файл лежит рядом с index.html
+// main.js: модалки, тосты, нулевой баланс
+// Лежит рядом с index.html и style.css
 
 const overlay = document.getElementById("modal-mode");
 const toastEl = document.getElementById("toast");
 const startBtn = document.getElementById("start-btn");
 
-// Открыть модалку выбора режима
 function openModal(modal) {
   modal.classList.add("open");
   modal.setAttribute("aria-hidden", "false");
 }
 
-// Закрыть модалку
 function closeModal(modal) {
   modal.classList.remove("open");
   modal.setAttribute("aria-hidden", "true");
 }
 
-// Показать всплывающее сообщение
 let toastTimer = null;
 export function showToast(text) {
   toastEl.textContent = text;
@@ -26,13 +23,11 @@ export function showToast(text) {
   toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1800);
 }
 
-// Кнопка START открывает выбор режима
+// START открывает выбор режима
 startBtn.addEventListener("click", () => openModal(overlay));
 
-// Крестик закрывает модалку
+// Крестик и клик по затемнению закрывают окно
 overlay.querySelector("[data-close]").addEventListener("click", () => closeModal(overlay));
-
-// Клик по затемнению вне окна тоже закрывает
 overlay.addEventListener("click", (e) => {
   if (e.target === overlay) closeModal(overlay);
 });
@@ -42,7 +37,7 @@ overlay.querySelectorAll("[data-mode-pick]").forEach((btn) => {
   btn.addEventListener("click", () => closeModal(overlay));
 });
 
-// Кнопки пополнения и нулевой баланс: покупка всегда не проходит
+// Любая покупка или пополнение при нулевом балансе
 document.querySelectorAll("[data-buy]").forEach((btn) => {
   btn.addEventListener("click", () => showToast("Недостаточно средств"));
 });

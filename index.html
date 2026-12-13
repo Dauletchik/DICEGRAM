@@ -3,137 +3,147 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Battle Lobby</title>
+  <title>Strike Lobby</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="app">
+  <div class="bg" aria-hidden="true"></div>
 
-    <!-- ВЕРХ: профиль, валюта, иконки -->
+  <!-- ===== ЭКРАН 1: ВВОД НИКА ===== -->
+  <section class="screen" id="screen-nick">
+    <form class="nick-card" id="nick-form" autocomplete="off" novalidate>
+      <h1>Выбери ник</h1>
+      <p class="nick-sub">Мы подобрали случайный. Оставь его или впиши свой.</p>
+
+      <div class="nick-row">
+        <input class="nick-input" id="nick-input" type="text" maxlength="16" spellcheck="false" aria-label="Ник игрока">
+        <button class="btn btn-ghost" type="button" id="nick-random" aria-label="Другой случайный ник">Другой</button>
+      </div>
+      <p class="nick-err" id="nick-err" role="alert"></p>
+      <p class="nick-hint">От 3 до 16 символов: буквы, цифры и «_».</p>
+
+      <div class="nick-actions">
+        <button class="btn btn-ghost hidden" type="button" id="nick-cancel">Отмена</button>
+        <button class="btn btn-go" type="submit">Продолжить</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ===== ЭКРАН 2: ГЛАВНОЕ МЕНЮ ===== -->
+  <section class="screen hidden" id="screen-menu">
     <header class="topbar">
-      <div class="profile">
-        <div class="avatar"></div>
-        <div class="pinfo">
-          <span class="pname">Dailet</span>
-          <span class="plv">Lv.26</span>
-        </div>
-        <div class="pbadge"></div>
-      </div>
+      <div class="brand" aria-hidden="true"><span></span></div>
 
-      <div class="currency">
-        <div class="cur cur-gold">
-          <span class="cico"></span>
-          <span class="cval" id="gold">0</span>
-        </div>
-        <div class="cur cur-dia">
-          <span class="cico"></span>
-          <span class="cval" id="diamonds">0</span>
-          <button class="plus" data-buy="diamonds" aria-label="Пополнить">+</button>
-        </div>
-        <div class="cur cur-card">
-          <span class="cico"></span>
-        </div>
-      </div>
+      <nav class="tabs" role="tablist" aria-label="Разделы">
+        <button class="tab active" role="tab" aria-selected="true" data-view="play">Играть</button>
+        <button class="tab" role="tab" aria-selected="false" data-view="inventory">Инвентарь</button>
+        <button class="tab" role="tab" aria-selected="false" data-view="watch">Смотреть</button>
+        <button class="tab" role="tab" aria-selected="false" data-view="settings">Настройки</button>
+      </nav>
 
-      <div class="top-icons">
-        <button class="ticon" aria-label="Друзья"></button>
-        <button class="ticon" aria-label="Почта"></button>
-        <button class="ticon" aria-label="Настройки"></button>
-      </div>
+      <div class="wallet" title="Баланс"><span class="coin"></span><b id="balance">0</b></div>
+      <button class="me" id="me-btn" aria-label="Профиль">
+        <span class="me-ava"></span>
+        <span class="me-name" id="me-name"></span>
+      </button>
     </header>
 
-    <!-- ЛЕВОЕ МЕНЮ -->
-    <nav class="menu">
-      <button class="mbtn active" data-screen="store"><span class="mico"></span>STORE</button>
-      <button class="mbtn" data-screen="luck"><span class="mico"></span>LUCK ROYALE</button>
-      <button class="mbtn" data-screen="character"><span class="mico"></span>CHARACTER</button>
-      <button class="mbtn" data-screen="vault"><span class="mico"></span>VAULT</button>
-      <button class="mbtn" data-screen="pet"><span class="mico"></span>PET</button>
-      <button class="mbtn" data-screen="collection"><span class="mico"></span>COLLECTION</button>
-      <button class="mbtn" data-screen="weapons"><span class="mico"></span>WEAPONS<span class="new">NEW</span></button>
-    </nav>
+    <main class="views">
 
-    <!-- ВЕРХНИЕ БАННЕРЫ И TOP UP -->
-    <section class="banners">
-      <div class="banner big">
-        <span class="bt">BATTLE LOBBY</span>
-        <span class="bs">Добро пожаловать!</span>
-      </div>
-      <div class="banner small s1"><span>EVENT</span></div>
-      <div class="banner small s2"><span>DIAMOND</span></div>
-      <button class="topup" data-buy="diamonds" aria-label="Пополнить алмазы">
-        <span class="gem"></span>
-        <span class="topup-t">TOP UP</span>
-      </button>
-    </section>
+      <!-- Играть -->
+      <div class="view active" id="view-play">
+        <section class="panel lobby">
+          <div class="panel-head">
+            <h2>Лобби</h2>
+            <span class="panel-note">1 из 5 игроков</span>
+          </div>
+          <div class="slots">
+            <div class="slot mine">
+              <div class="op" aria-hidden="true">
+                <i class="op-helmet"></i><i class="op-head"></i><i class="op-torso"></i>
+                <i class="op-leg l"></i><i class="op-leg r"></i>
+              </div>
+              <div class="plate">
+                <b id="slot-nick"></b>
+                <small>Уровень 1 · без звания</small>
+              </div>
+            </div>
+            <button class="slot empty" data-invite><span class="plus">+</span><small>Пригласить</small></button>
+            <button class="slot empty" data-invite><span class="plus">+</span><small>Пригласить</small></button>
+            <button class="slot empty" data-invite><span class="plus">+</span><small>Пригласить</small></button>
+            <button class="slot empty" data-invite><span class="plus">+</span><small>Пригласить</small></button>
+          </div>
+        </section>
 
-    <!-- ЦЕНТР: персонаж -->
-    <main class="stage">
-      <div class="char">
-        <div class="char-body"></div>
+        <section class="panel modes">
+          <div class="panel-head"><h2>Режим</h2></div>
+          <div class="mode-list" id="mode-list">
+            <button class="mode active" data-mode="competitive">
+              <b>Соревновательный</b><small>5 на 5, с рангом</small>
+            </button>
+            <button class="mode" data-mode="wingman">
+              <b>Напарники</b><small>2 на 2, короткие раунды</small>
+            </button>
+            <button class="mode" data-mode="casual">
+              <b>Обычный</b><small>5 на 5, без ранга</small>
+            </button>
+            <button class="mode" data-mode="deathmatch">
+              <b>Бой насмерть</b><small>Разминка, возрождение сразу</small>
+            </button>
+          </div>
+          <button class="play" id="play-btn">
+            <span id="play-label">Найти матч</span>
+            <small id="play-sub">Соревновательный</small>
+          </button>
+        </section>
       </div>
-      <div class="firepass">FIRE PASS</div>
+
+      <!-- Инвентарь -->
+      <div class="view" id="view-inventory">
+        <section class="panel wide">
+          <div class="panel-head">
+            <h2>Инвентарь</h2>
+            <div class="chips" id="inv-chips">
+              <button class="chip active" data-cat="all">Все</button>
+              <button class="chip" data-cat="weapons">Оружие</button>
+              <button class="chip" data-cat="knives">Ножи</button>
+              <button class="chip" data-cat="gloves">Перчатки</button>
+            </div>
+          </div>
+          <div class="grid" id="inv-grid"></div>
+        </section>
+      </div>
+
+      <!-- Смотреть -->
+      <div class="view" id="view-watch">
+        <section class="panel wide empty-state">
+          <h2>Трансляций пока нет</h2>
+          <p>Когда друзья начнут играть, их матчи появятся здесь.</p>
+        </section>
+      </div>
+
+      <!-- Настройки -->
+      <div class="view" id="view-settings">
+        <section class="panel wide">
+          <div class="panel-head"><h2>Настройки</h2></div>
+          <div class="set-list">
+            <div class="set-row">
+              <div><b>Ник</b><small id="set-nick"></small></div>
+              <button class="btn btn-ghost" id="set-change-nick">Изменить</button>
+            </div>
+            <div class="set-row">
+              <div><b>Прогресс</b><small>Вернёт нулевой баланс и базовую экипировку</small></div>
+              <button class="btn btn-danger" id="set-reset">Сбросить</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
     </main>
+  </section>
 
-    <!-- ПРАВАЯ КОЛОНКА -->
-    <aside class="rightcol">
-      <div class="rank-top">
-        <div class="rank-emblem"></div>
-        <div class="rank-box">
-          <span class="rank-title">RANKED GAME</span>
-          <span class="rank-sub">Bermuda · +20% XP</span>
-        </div>
-        <button class="invite">INVITE</button>
-      </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-      <div class="side-icons">
-        <button class="sicon" aria-label="Трофеи"></button>
-        <button class="sicon" aria-label="Календарь"></button>
-        <button class="sicon" aria-label="Задания"></button>
-        <button class="sicon" aria-label="Рейтинг"></button>
-      </div>
-    </aside>
-
-    <!-- НИЗ: кнопка START и чат -->
-    <button class="start-btn" id="start-btn">START</button>
-
-    <div class="chat">
-      <span class="chat-ico"></span>
-      <span class="chat-line"><b>[World]</b> Team invite</span>
-    </div>
-
-    <!-- МОДАЛКА ВЫБОРА РЕЖИМА -->
-    <div class="modal-overlay" id="modal-mode" aria-hidden="true">
-      <div class="modal">
-        <button class="modal-close" data-close aria-label="Закрыть">✕</button>
-        <div class="mode-grid">
-          <button class="mode-card mode-big" data-mode-pick="ranked">
-            <div class="mode-art a-ranked"></div>
-            <div class="mode-meta"><span class="mn">RANKED GAME</span><span class="ms">Bermuda</span></div>
-          </button>
-          <button class="mode-card" data-mode-pick="classic">
-            <div class="mode-art a-classic"></div>
-            <div class="mode-meta"><span class="mn">CLASSIC</span><span class="ms">Choose Map</span></div>
-          </button>
-          <button class="mode-card" data-mode-pick="cs">
-            <div class="mode-art a-cs"></div>
-            <div class="mode-meta"><span class="mn">CLASH SQUAD</span><span class="ms">Random Map</span></div>
-          </button>
-          <button class="mode-card" data-mode-pick="cup">
-            <div class="mode-art a-cup"></div>
-            <div class="mode-meta"><span class="mn">FF CUP</span><span class="ms">Bermuda</span></div>
-          </button>
-        </div>
-        <div class="modal-foot">
-          <button class="foot-btn">TRAINING</button>
-          <button class="foot-btn">CUSTOM</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  </div>
-
-  <script src="main.js" type="module"></script>
+  <script src="main.js"></script>
 </body>
 </html>

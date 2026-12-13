@@ -9,7 +9,7 @@
 <body>
   <div class="app" id="app">
 
-    <!-- ===== ВЕРХНЯЯ ПАНЕЛЬ ===== -->
+    <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
     <header class="topbar">
       <div class="profile-card">
         <div class="avatar">
@@ -23,18 +23,18 @@
       </div>
 
       <div class="currency">
-        <div class="cur-item cur-gold">
-          <span class="cur-ico"></span>
+        <div class="cur-item">
+          <span class="cur-ico cur-gold-ico"></span>
           <span class="cur-val" id="gold">0</span>
           <button class="cur-plus" data-buy="gold" aria-label="Пополнить золото">+</button>
         </div>
-        <div class="cur-item cur-diamond">
-          <span class="cur-ico"></span>
+        <div class="cur-item">
+          <span class="cur-ico cur-diamond-ico"></span>
           <span class="cur-val" id="diamonds">0</span>
           <button class="cur-plus" data-buy="diamonds" aria-label="Пополнить алмазы">+</button>
         </div>
-        <div class="cur-item cur-cup">
-          <span class="cur-ico"></span>
+        <div class="cur-item">
+          <span class="cur-ico cur-cup-ico"></span>
           <span class="cur-val" id="cupcoins">0</span>
         </div>
       </div>
@@ -52,33 +52,18 @@
       </div>
     </header>
 
-    <!-- ===== ЛЕВОЕ МЕНЮ ===== -->
+    <!-- ЛЕВОЕ МЕНЮ -->
     <nav class="left-menu">
-      <button class="menu-btn active" data-screen="store">
-        <span class="menu-ico ico-store"></span><span>STORE</span>
-      </button>
-      <button class="menu-btn" data-screen="luck">
-        <span class="menu-ico ico-luck"></span><span>LUCK ROYALE</span>
-      </button>
-      <button class="menu-btn" data-screen="character">
-        <span class="menu-ico ico-char"></span><span>CHARACTER</span>
-      </button>
-      <button class="menu-btn" data-screen="vault">
-        <span class="menu-ico ico-vault"></span><span>VAULT</span>
-      </button>
-      <button class="menu-btn" data-screen="pet">
-        <span class="menu-ico ico-pet"></span><span>PET</span>
-      </button>
-      <button class="menu-btn" data-screen="collection">
-        <span class="menu-ico ico-coll"></span><span>COLLECTION</span>
-      </button>
-      <button class="menu-btn" data-screen="weapons">
-        <span class="menu-ico ico-gun"></span><span>WEAPONS</span>
-        <span class="new-tag">NEW</span>
-      </button>
+      <button class="menu-btn active" data-screen="store"><span class="menu-ico"></span><span>STORE</span></button>
+      <button class="menu-btn" data-screen="luck"><span class="menu-ico"></span><span>LUCK ROYALE</span></button>
+      <button class="menu-btn" data-screen="character"><span class="menu-ico"></span><span>CHARACTER</span></button>
+      <button class="menu-btn" data-screen="vault"><span class="menu-ico"></span><span>VAULT</span></button>
+      <button class="menu-btn" data-screen="pet"><span class="menu-ico"></span><span>PET</span></button>
+      <button class="menu-btn" data-screen="collection"><span class="menu-ico"></span><span>COLLECTION</span></button>
+      <button class="menu-btn" data-screen="weapons"><span class="menu-ico"></span><span>WEAPONS</span><span class="new-tag">NEW</span></button>
     </nav>
 
-    <!-- ===== ЦЕНТР: ПЕРСОНАЖ ===== -->
+    <!-- ЦЕНТР -->
     <main class="stage">
       <div class="banner banner-main">
         <span class="banner-title">BATTLE LOBBY</span>
@@ -86,20 +71,20 @@
       </div>
       <div class="banner banner-small b1"><span>EVENT</span></div>
       <div class="banner banner-small b2"><span>SHOP</span></div>
+
       <button class="topup" data-buy="diamonds" aria-label="Пополнить">
         <span class="topup-gem"></span>
         <span class="topup-txt">TOP UP</span>
       </button>
 
       <div class="character-slot" id="character-slot">
-        <!-- Сюда позже монтируется Three.js-модель персонажа -->
         <div class="character-placeholder"></div>
       </div>
 
-      <div class="shortcut shortcut-l"><span>FIRE PASS</span></div>
+      <div class="shortcut"><span>FIRE PASS</span></div>
     </main>
 
-    <!-- ===== ПРАВАЯ ПАНЕЛЬ ===== -->
+    <!-- ПРАВАЯ ПАНЕЛЬ -->
     <aside class="right-panel">
       <div class="rank-card">
         <div class="rank-emblem"></div>
@@ -115,8 +100,8 @@
       </div>
 
       <div class="right-extra">
-        <button class="side-btn" data-screen="reward" aria-label="Награды"><span class="side-ico ico-trophy"></span></button>
-        <button class="side-btn" data-screen="event" aria-label="События"><span class="side-ico ico-cal"></span></button>
+        <button class="side-btn" aria-label="Награды"><span class="side-ico"></span></button>
+        <button class="side-btn" aria-label="События"><span class="side-ico"></span></button>
       </div>
 
       <button class="start-btn" id="start-btn">
@@ -124,15 +109,15 @@
       </button>
     </aside>
 
-    <!-- ===== НИЖНЯЯ СТРОКА ЧАТА ===== -->
+    <!-- ЧАТ -->
     <footer class="chatbar">
       <span class="chat-ico"></span>
       <span class="chat-line"><b>[World]</b> Team invite</span>
     </footer>
 
-    <!-- ===== МОДАЛКА ВЫБОРА РЕЖИМА ===== -->
+    <!-- МОДАЛКА ВЫБОРА РЕЖИМА -->
     <div class="modal-overlay" id="modal-mode" aria-hidden="true">
-      <div class="modal modal-mode">
+      <div class="modal">
         <button class="modal-close" data-close aria-label="Закрыть">
           <svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg>
         </button>
@@ -167,7 +152,7 @@
             <div class="mode-art art-cup"></div>
             <div class="mode-meta">
               <span class="mode-name">FF CUP</span>
-              <span class="mode-sub">Bermuda · Team registration open</span>
+              <span class="mode-sub">Bermuda</span>
             </div>
           </button>
         </div>
@@ -182,6 +167,6 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </div>
 
-  <script src="js/main.js" type="module"></script>
+  <script src="main.js" type="module"></script>
 </body>
-</html>
+  </html>

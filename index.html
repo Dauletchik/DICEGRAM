@@ -1,151 +1,153 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#050913">
-  <title>Counter-Strike Mobile</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Tactical Strike 5v5</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="bg" aria-hidden="true"></div>
 
-  <!-- ===== ЭКРАН 1: ВВОД ИМЕНИ ===== -->
-  <section class="screen" id="screen-name" aria-labelledby="name-title">
-    <div class="name-wrap">
-      <h1 class="brand" id="name-title">
-        <span class="brand-main">COUNTER-STRIKE</span>
-        <span class="brand-badge">MOBILE</span>
-      </h1>
+<!--    -->
+<div id="rotate-overlay">
+  <div class="rotate-icon"></div>
+  <div class="rotate-text">,   </div>
+</div>
 
-      <form class="name-card" id="name-form" autocomplete="off" novalidate>
-        <label class="name-label" for="name-input">ВВЕДИ СВОЁ ИМЯ</label>
-        <input class="name-input" id="name-input" type="text" maxlength="16"
-               placeholder="Ник" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="done">
-        <button class="btn btn-yellow" id="name-btn" type="submit" data-sfx="confirm" disabled>ПРОДОЛЖИТЬ</button>
-      </form>
+<!-- =====  1:  ===== -->
+<div id="lobby" class="screen active">
+  <div class="lobby-top">
+    <div class="profile">
+      <div class="avatar"></div>
+      <div>
+        <div class="nickname" id="nickname">Player</div>
+        <div class="level">. 1</div>
+      </div>
     </div>
-  </section>
-
-  <!-- ===== ЭКРАН 2: ГЛАВНОЕ МЕНЮ ===== -->
-  <section class="screen" id="screen-menu" aria-label="Главное меню">
-
-    <header class="topbar">
-      <div class="ava" aria-hidden="true"></div>
-      <div class="who">
-        <span class="who-name" id="who-name"></span>
-        <span class="who-lv">
-          <span class="lv-pill">Lv.1</span>
-          <span class="xp" aria-hidden="true"><i></i></span>
-        </span>
-      </div>
-    </header>
-
-    <div class="main">
-      <!-- Левые вкладки -->
-      <nav class="tabs" role="tablist" aria-label="Разделы">
-        <button class="tab active" role="tab" aria-selected="true"  data-tab="play"      data-sfx="tab" style="--c:#ffcc1a;--rgb:255,204,26"><i></i>ИГРАТЬ</button>
-        <button class="tab"        role="tab" aria-selected="false" data-tab="weapons"   data-sfx="tab" style="--c:#ff7a1a;--rgb:255,122,26"><i></i>ОРУЖИЕ</button>
-        <button class="tab"        role="tab" aria-selected="false" data-tab="inventory" data-sfx="tab" style="--c:#3ddc5a;--rgb:61,220,90"><i></i>ИНВЕНТАРЬ</button>
-        <button class="tab"        role="tab" aria-selected="false" data-tab="settings"  data-sfx="tab" style="--c:#3b8bff;--rgb:59,139,255"><i></i>НАСТРОЙКИ</button>
-      </nav>
-
-      <!-- Центр -->
-      <main class="center">
-        <div class="pane active" data-pane="play">
-          <div class="logo">
-            <div class="crosshair" aria-hidden="true"></div>
-            <div class="logo-text">
-              <span class="logo-l1">COUNTER</span>
-              <span class="logo-l2">STRIKE</span>
-              <span class="logo-badge">MOBILE</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="pane" data-pane="weapons">
-          <div class="stub">
-            <h2 class="stub-title">ОРУЖИЕ</h2>
-            <div class="hazard" aria-hidden="true"></div>
-            <p class="stub-text">В РАЗРАБОТКЕ</p>
-          </div>
-        </div>
-
-        <div class="pane" data-pane="inventory">
-          <div class="stub">
-            <h2 class="stub-title">ИНВЕНТАРЬ</h2>
-            <div class="hazard" aria-hidden="true"></div>
-            <p class="stub-text">В РАЗРАБОТКЕ</p>
-          </div>
-        </div>
-
-        <div class="pane" data-pane="settings">
-          <div class="stub">
-            <h2 class="stub-title">НАСТРОЙКИ</h2>
-            <div class="hazard" aria-hidden="true"></div>
-            <p class="stub-text">В РАЗРАБОТКЕ</p>
-          </div>
-        </div>
-      </main>
-
-      <!-- Правая колонка -->
-      <aside class="side">
-        <button class="btn btn-green btn-play" id="play-btn" data-sfx="open">
-          <span>ИГРАТЬ</span>
-          <small>Выбери карту</small>
-        </button>
-      </aside>
-    </div>
-
-    <footer class="bottombar">
-      <span class="version">v0.1.0 · ранняя сборка</span>
-      <div class="bottom-actions">
-        <button class="btn btn-dark btn-sm" id="sound-btn" data-sfx="none">ЗВУК: ВКЛ</button>
-        <button class="btn btn-dark btn-sm btn-exit" id="logout-btn" data-sfx="back">ВЫЙТИ</button>
-      </div>
-    </footer>
-  </section>
-
-  <!-- ===== ОКНО: ВЫБОР КАРТЫ ===== -->
-  <div class="modal" id="map-modal" aria-hidden="true">
-    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="map-title">
-      <header class="dialog-head">
-        <h2 id="map-title">ВЫБОР КАРТЫ</h2>
-        <button class="x" id="map-close" data-sfx="back" aria-label="Закрыть">✕</button>
-      </header>
-
-      <div class="maps" id="maps">
-        <button class="map-card selected" data-map="dust" data-sfx="select" aria-pressed="true">
-          <span class="map-prev prev-dust"></span>
-          <b>Dust</b><small>Пустыня</small>
-        </button>
-        <button class="map-card" data-map="mirage" data-sfx="select" aria-pressed="false">
-          <span class="map-prev prev-mirage"></span>
-          <b>Mirage</b><small>Город</small>
-        </button>
-        <button class="map-card" data-map="nuke" data-sfx="select" aria-pressed="false">
-          <span class="map-prev prev-nuke"></span>
-          <b>Nuke</b><small>Завод</small>
-        </button>
-      </div>
-
-      <footer class="dialog-foot">
-        <span class="picked">Карта: <b id="picked-name">Dust</b></span>
-        <button class="btn btn-green" id="map-start" data-sfx="confirm">НАЧАТЬ</button>
-      </footer>
+    <div class="currency">
+      <span class="coin"></span>
+      <span id="coins">5000</span>
     </div>
   </div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div id="lobby-scene"></div>
 
-  <!-- Подсказка для вертикальной ориентации -->
-  <div class="rotate-hint" aria-hidden="true">
-    <div class="phone"></div>
-    <p>ПОВЕРНИ ТЕЛЕФОН</p>
+  <div class="lobby-right">
+    <button id="btn-play" class="big-play"></button>
+    <div class="lobby-menu">
+      <button class="small-btn"></button>
+      <button class="small-btn"></button>
+      <button class="small-btn"></button>
+    </div>
+  </div>
+</div>
+
+<!-- =====   ===== -->
+<div id="mode-select" class="screen">
+  <div class="mode-header">
+    <button id="btn-mode-back" class="back-btn"> </button>
+    <h2> </h2>
+  </div>
+  <div class="mode-grid">
+    <div class="mode-card available" id="mode-team">
+      <div class="mode-icon"></div>
+      <div class="mode-title"> </div>
+      <div class="mode-sub">5  5 �   </div>
+    </div>
+    <div class="mode-card locked">
+      <div class="mode-icon"></div>
+      <div class="mode-title"> </div>
+      <div class="lock-badge"> </div>
+    </div>
+    <div class="mode-card locked">
+      <div class="mode-icon"></div>
+      <div class="mode-title"> </div>
+      <div class="lock-badge"> </div>
+    </div>
+  </div>
+</div>
+
+<!-- =====  2:  ===== -->
+<div id="game" class="screen">
+  <canvas id="gl"></canvas>
+
+  <!-- HUD  -->
+  <div id="hud-top">
+    <div class="score ct"><span>CT</span><b id="score-ct">0</b></div>
+    <div class="timer" id="timer">03:00</div>
+    <div class="score t"><b id="score-t">0</b><span>T</span></div>
   </div>
 
-  <script src="audio.js"></script>
-  <script src="game.js"></script>
-  <script src="main.js"></script>
+  <div id="hud-msg"></div>
+  <div id="kill-feed"></div>
+  <div id="crosshair"><i></i><i></i><i></i><i></i></div>
+  <div id="hit-marker"></div>
+  <div id="damage-flash"></div>
+
+  <!--   -->
+  <div id="buy-menu" class="hidden">
+    <div class="buy-box">
+      <div class="buy-title"> � <span id="buy-timer">10</span></div>
+      <div class="buy-grid">
+        <button class="buy-item" data-weapon="pistol">
+          <div class="bi-name"></div><div class="bi-price"></div>
+        </button>
+        <button class="buy-item" data-weapon="smg">
+          <div class="bi-name">MP7</div><div class="bi-price">$1200</div>
+        </button>
+        <button class="buy-item" data-weapon="rifle">
+          <div class="bi-name">AKR</div><div class="bi-price">$2700</div>
+        </button>
+        <button class="buy-item" data-weapon="sniper">
+          <div class="bi-name">AWM</div><div class="bi-price">$4750</div>
+        </button>
+      </div>
+      <button id="buy-close" class="buy-close"></button>
+    </div>
+  </div>
+
+  <!-- /  -->
+  <div id="end-screen" class="hidden">
+    <div class="end-box">
+      <h2 id="end-title">!</h2>
+      <p id="end-score"></p>
+      <button id="btn-again" class="big-play small"> </button>
+      <button id="btn-exit" class="small-btn"> </button>
+    </div>
+  </div>
+
+  <!--   -->
+  <div id="controls">
+    <div id="joystick-zone">
+      <div id="joystick-base"><div id="joystick-knob"></div></div>
+    </div>
+    <div id="look-zone"></div>
+
+    <button class="ctrl ctrl-fire" id="btn-fire"></button>
+    <button class="ctrl ctrl-aim" id="btn-aim"></button>
+    <button class="ctrl ctrl-jump" id="btn-jump"></button>
+    <button class="ctrl ctrl-reload" id="btn-reload">R</button>
+    <button class="ctrl ctrl-weapon" id="btn-weapon"></button>
+    <button class="ctrl ctrl-buy" id="btn-buy"></button>
+  </div>
+
+  <div id="bottom-hud">
+    <div class="hp-box">
+      <div class="hp-label">HP</div>
+      <div class="hp-bar"><div id="hp-fill"></div></div>
+      <div id="hp-val">100</div>
+    </div>
+    <div class="ammo-box">
+      <div id="weapon-name"></div>
+      <div><span id="ammo-cur">12</span> / <span id="ammo-res">36</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- Three.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="game.js"></script>
 </body>
 </html>

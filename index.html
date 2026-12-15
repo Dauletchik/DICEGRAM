@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#10151c">
-<title>TACTICAL STRIKE</title>
+<meta name="theme-color" content="#101722">
+<title>TACTICAL STRIKE: WINTER</title>
 <link rel="stylesheet" href="style.css">
+
 <script type="importmap">
 {
   "imports": {
@@ -17,170 +18,167 @@
 <body>
 
 <div id="rotate">
-    <div class="rotate-icon">📱</div>
-    <h1>Пожалуйста, переверните телефон горизонтально</h1>
-    <p>TACTICAL STRIKE</p>
+    <div class="phone">📱</div>
+    <h2>Пожалуйста, переверните телефон горизонтально</h2>
 </div>
 
-<div id="game">
-
-    <div id="lobby">
-        <div class="topbar">
-            <div class="profile">
-                <div class="avatar">D</div>
-                <div>
-                    <b id="nickname">PLAYER</b>
-                    <small>Уровень 1</small>
-                </div>
+<div id="lobby">
+    <header>
+        <div class="profile">
+            <div class="avatar">D</div>
+            <div>
+                <b>PLAYER</b>
+                <small>Уровень 1</small>
             </div>
-            <div class="balance">🪙 <span>2500</span></div>
         </div>
+        <div class="balance">🪙 2500</div>
+    </header>
 
-        <div class="lobby-info">
-            <div class="game-logo">TACTICAL<br><span>STRIKE</span></div>
-            <p>TACTICAL MULTIPLAYER EXPERIENCE</p>
-        </div>
-
-        <div class="lobby-bottom">
-            <div class="player-status">● В сети</div>
-            <button id="playButton">ИГРАТЬ <span>➜</span></button>
-        </div>
+    <div class="logo">
+        <h1>TACTICAL<br><span>STRIKE</span></h1>
+        <p>WINTER OPERATIONS</p>
     </div>
 
-    <div id="modeMenu" class="hidden">
-        <div class="mode-header">
-            <button id="backButton">←</button>
-            <h2>ВЫБОР РЕЖИМА</h2>
-        </div>
+    <button id="play">ИГРАТЬ　➜</button>
+</div>
 
-        <div class="mode-card active" id="teamMode">
-            <div>
-                <h2>⚔ КОМАНДНЫЙ БОЙ</h2>
-                <p>5 на 5 · До 50 убийств · 3 минуты</p>
-            </div>
-            <span>ИГРАТЬ ➜</span>
-        </div>
+<div id="modes" class="hidden">
+    <button id="back">←</button>
+    <h1>ВЫБОР РЕЖИМА</h1>
 
-        <div class="mode-card locked">
-            <div>
-                <h2>💣 ЗАКЛАДКА БОМБЫ</h2>
-                <p>Тактическое противостояние</p>
-            </div>
-            <span>🔒 СКОРО</span>
-        </div>
-
-        <div class="mode-card locked">
-            <div>
-                <h2>🔫 ГОНКА ВООРУЖЕНИЙ</h2>
-                <p>Сражайся и улучшай оружие</p>
-            </div>
-            <span>🔒 СКОРО</span>
-        </div>
+    <div class="mode selected" id="teamMode">
+        <h2>⚔ КОМАНДНЫЙ БОЙ</h2>
+        <p>5 на 5 · 3 минуты</p>
+        <b>ИГРАТЬ ➜</b>
     </div>
 
-    <div id="gameScreen" class="hidden">
+    <div class="mode locked">
+        <h2>💣 ЗАКЛАДКА БОМБЫ</h2>
+        <p>СКОРО 🔒</p>
+    </div>
 
-        <div id="viewport"></div>
+    <div class="mode locked">
+        <h2>🔫 ГОНКА ВООРУЖЕНИЙ</h2>
+        <p>СКОРО 🔒</p>
+    </div>
+</div>
 
-        <div id="topHUD">
-            <div class="team-score blue">
-                <span>CT</span>
-                <b id="ctScore">0</b>
-            </div>
+<div id="game" class="hidden">
 
-            <div class="timer" id="timer">03:00</div>
+    <div id="viewport"></div>
 
-            <div class="team-score red">
-                <b id="tScore">0</b>
-                <span>T</span>
+    <button id="exit">✕</button>
+
+    <div id="radar">
+        <canvas id="radarCanvas" width="180" height="180"></canvas>
+    </div>
+
+    <div id="scoreboard">
+        <span class="ct">CT <b id="ct">0</b></span>
+        <strong id="timer">03:00</strong>
+        <span class="terror"> <b id="terror">0</b> T</span>
+    </div>
+
+    <div id="spawnProtection" class="hidden">
+        🛡 ЗАЩИТА ПОСЛЕ ВОЗРОЖДЕНИЯ
+        <span id="protectionTime">3</span>
+    </div>
+
+    <div id="killfeed"></div>
+
+    <div id="crosshair">
+        <i></i><i></i><i></i><i></i>
+    </div>
+
+    <div id="hitmarker">✕</div>
+
+    <div id="bottom">
+
+        <div class="status">
+            <div class="status-icon">✚</div>
+            <div class="status-values">
+                <div>HP <b id="hp">100</b></div>
+                <div class="bar"><span id="hpbar"></span></div>
+                <div>ARMOR <b id="armor">100</b></div>
+                <div class="bar armorbar"><span id="armorbar"></span></div>
             </div>
         </div>
 
-        <div id="killFeed"></div>
-
-        <div id="crosshair">
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
-
-        <div id="hitmarker">×</div>
-
-        <div id="bottomHUD">
-            <div class="health">
-                <div class="health-icon">✚</div>
-                <div>
-                    <b id="hp">100</b>
-                    <div class="health-bar"><div id="hpBar"></div></div>
-                </div>
-            </div>
-
-            <div class="ammo">
-                <span>▣</span>
-                <b id="ammo">30</b>
+        <div class="weapon-info">
+            <span id="weaponIcon">▣</span>
+            <div>
+                <b id="ammo">30 / 90</b>
                 <small id="weaponName">M4</small>
             </div>
         </div>
-
-        <div id="mobileControls">
-
-            <div id="joystick">
-                <div id="stick"></div>
-            </div>
-
-            <div id="actionButtons">
-
-                <button class="control-button" id="scope">
-                    <svg viewBox="0 0 24 24">
-                        <circle cx="12" cy="12" r="8"/>
-                        <path d="M12 1v5M12 18v5M1 12h5M18 12h5"/>
-                    </svg>
-                </button>
-
-                <button class="control-button" id="jump">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M12 19V5M5 12l7-7 7 7"/>
-                    </svg>
-                </button>
-
-                <button class="control-button" id="reload">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M20 11a8 8 0 0 0-14-5L4 8"/>
-                        <path d="M4 3v5h5M4 13a8 8 0 0 0 14 5l2-2"/>
-                        <path d="M20 21v-5h-5"/>
-                    </svg>
-                </button>
-
-                <button class="control-button fire" id="fire">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M12 2l3 7h-6l3-7z"/>
-                        <path d="M5 11h14v10H5z"/>
-                        <path d="M9 14h6"/>
-                    </svg>
-                </button>
-
-                <button class="control-button" id="shopButton">🛒</button>
-
-            </div>
-        </div>
-
-        <div id="shop" class="hidden">
-            <div class="shop-header">
-                <h2>АРСЕНАЛ</h2>
-                <button id="closeShop">✕</button>
-            </div>
-
-            <div id="weaponList"></div>
-        </div>
-
-        <div id="deathScreen" class="hidden">
-            <h1>ВЫ УСТРАНЕНЫ</h1>
-            <p>Возрождение через <span id="respawnTimer">3</span></p>
-        </div>
-
-        <button id="exitGame">✕</button>
     </div>
+
+    <div id="controls">
+
+        <div id="joystick">
+            <div id="stick"></div>
+        </div>
+
+        <div id="buttons">
+
+            <button id="scope" class="action">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="8"/>
+                    <path d="M12 1v5M12 18v5M1 12h5M18 12h5"/>
+                </svg>
+            </button>
+
+            <button id="jump" class="action">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 21V4M5 11l7-7 7 7"/>
+                </svg>
+            </button>
+
+            <button id="crouch" class="action">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="5" r="2"/>
+                    <path d="M5 12h14M12 8v9M7 21l5-4 5 4"/>
+                </svg>
+            </button>
+
+            <button id="reload" class="action">
+                <svg viewBox="0 0 24 24">
+                    <path d="M20 11a8 8 0 0 0-14-5L4 8"/>
+                    <path d="M4 3v5h5M4 13a8 8 0 0 0 14 5l2-2M20 21v-5h-5"/>
+                </svg>
+            </button>
+
+            <button id="shopButton" class="action">🛒</button>
+
+            <button id="fire" class="action fire">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 2l3 7H9l3-7z"/>
+                    <path d="M5 11h14v10H5z"/>
+                </svg>
+            </button>
+
+        </div>
+    </div>
+
+    <div id="shop" class="hidden">
+        <div class="shop-header">
+            <h2>АРСЕНАЛ</h2>
+            <button id="closeShop">✕</button>
+        </div>
+        <div id="weaponList"></div>
+    </div>
+
+    <div id="death" class="hidden">
+        <h1>ВЫ УСТРАНЕНЫ</h1>
+        <p>Возрождение через <b id="respawn">3</b></p>
+    </div>
+
+    <div id="end" class="hidden">
+        <h1>МАТЧ ЗАВЕРШЁН</h1>
+        <h2 id="result"></h2>
+        <button id="return">В МЕНЮ</button>
+    </div>
+
 </div>
 
 <script type="module" src="game.js"></script>

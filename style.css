@@ -1,5 +1,9 @@
-
-* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; touch-action: none; }
+* {
+  box-sizing: border-box; margin: 0; padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none; -webkit-user-select: none;
+  touch-action: none;
+}
 html, body {
   width: 100%; height: 100%; overflow: hidden;
   background: #0b0d10; color: #fff;
@@ -15,19 +19,16 @@ html, body {
   align-items: center; justify-content: center;
   text-align: center; padding: 20px;
 }
-.rotate-icon {
-  font-size: 80px;
-  animation: rotate-anim 2s ease-in-out infinite;
+@media (orientation: portrait) {
+  #rotate-overlay { display: flex; }
 }
-@keyframes rotate-anim {
+.rotate-icon { font-size: 80px; animation: rot-anim 2s ease-in-out infinite; }
+@keyframes rot-anim {
   0%, 20% { transform: rotate(0deg); }
   50%, 70% { transform: rotate(-90deg); }
   100% { transform: rotate(0deg); }
 }
 .rotate-text { margin-top: 24px; font-size: 22px; font-weight: 700; max-width: 360px; line-height: 1.4; }
-@media (orientation: portrait) {
-  #rotate-overlay { display: flex; }
-}
 
 /* ===== Экраны ===== */
 .screen { position: fixed; inset: 0; display: none; }
@@ -84,8 +85,8 @@ html, body {
   background: #161b22; border: 2px solid #2b3440; border-radius: 14px;
   padding: 22px 14px; text-align: center; position: relative; cursor: pointer;
 }
-.mode-card.available:active { transform: scale(.97); }
 .mode-card.available { border-color: #ffb42e; }
+.mode-card.available:active { transform: scale(.97); }
 .mode-card.locked { opacity: .5; cursor: not-allowed; }
 .mode-icon { font-size: 40px; margin-bottom: 8px; }
 .mode-title { font-weight: 800; font-size: 17px; margin-bottom: 4px; }
@@ -115,10 +116,16 @@ html, body {
 #hud-msg {
   position: absolute; top: 30%; left: 50%; transform: translateX(-50%);
   font-size: 26px; font-weight: 900; text-shadow: 0 2px 6px #000;
-  pointer-events: none; z-index: 6; text-align: center;
+  pointer-events: none; z-index: 6; text-align: center; white-space: nowrap;
 }
-#kill-feed { position: absolute; top: 60px; right: 12px; z-index: 5; pointer-events: none; text-align: right; }
-.kf-item { background: rgba(0,0,0,.55); padding: 3px 8px; margin-bottom: 4px; border-radius: 4px; font-size: 13px; }
+#kill-feed {
+  position: absolute; top: 60px; right: 12px; z-index: 5;
+  pointer-events: none; text-align: right;
+}
+.kf-item {
+  background: rgba(0,0,0,.55); padding: 3px 8px; margin-bottom: 4px;
+  border-radius: 4px; font-size: 13px;
+}
 
 #crosshair { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; z-index: 4; }
 #crosshair i { position: absolute; background: #0f0; box-shadow: 0 0 2px #000; }
@@ -126,17 +133,18 @@ html, body {
 #crosshair i:nth-child(2) { width: 2px; height: 8px; left: -1px; top: 10px; }
 #crosshair i:nth-child(3) { width: 8px; height: 2px; left: -18px; top: -1px; }
 #crosshair i:nth-child(4) { width: 8px; height: 2px; left: 10px; top: -1px; }
-#crosshair.spread i { transition: all .1s; }
+
 #hit-marker {
   position: absolute; left: 50%; top: 50%; width: 24px; height: 24px;
-  transform: translate(-50%,-50%) rotate(45deg); pointer-events: none; z-index: 5; opacity: 0;
+  transform: translate(-50%,-50%) rotate(45deg);
+  pointer-events: none; z-index: 5; opacity: 0;
 }
 #hit-marker::before, #hit-marker::after {
   content: ""; position: absolute; background: #fff; left: 50%; top: 50%;
 }
 #hit-marker::before { width: 3px; height: 14px; transform: translate(-50%,-50%); }
 #hit-marker::after { width: 14px; height: 3px; transform: translate(-50%,-50%); }
-#hit-marker.show { opacity: 1; transition: opacity .3s; }
+#hit-marker.show { opacity: 1; }
 
 #damage-flash {
   position: absolute; inset: 0; pointer-events: none; z-index: 3;
@@ -161,6 +169,7 @@ html, body {
 }
 .buy-item:active { background: #2b3a4e; }
 .buy-item.selected { border-color: #ffb42e; }
+.buy-item:disabled { opacity: .4; cursor: not-allowed; }
 .bi-name { font-weight: 800; font-size: 16px; }
 .bi-price { font-size: 13px; opacity: .7; margin-top: 4px; }
 .buy-close {
@@ -177,54 +186,54 @@ html, body {
 .end-box h2 { font-size: 36px; }
 .end-box p { font-size: 20px; }
 
-/* Управление */
-#controls { position: absolute; inset: 0; z-index: 10; pointer-events: none; }
+/* Сенсорное управление */
+#look-zone {
+  position: absolute; right: 0; top: 0; width: 55%; height: 100%; z-index: 2;
+}
 #joystick-zone {
-  position: absolute; left: 0; bottom: 0; width: 40%; height: 70%;
-  pointer-events: auto;
+  position: absolute; left: 0; top: 0; width: 45%; height: 100%; z-index: 2;
 }
 #joystick-base {
-  position: absolute; width: 120px; height: 120px; border-radius: 50%;
+  position: fixed; width: 120px; height: 120px; border-radius: 50%;
   background: rgba(255,255,255,.12); border: 2px solid rgba(255,255,255,.3);
-  left: 40px; bottom: 40px; display: none;
+  display: none; z-index: 4; pointer-events: none;
 }
 #joystick-knob {
   position: absolute; width: 50px; height: 50px; border-radius: 50%;
   background: rgba(255,255,255,.4); left: 35px; top: 35px;
 }
-#look-zone {
-  position: absolute; right: 0; top: 0; width: 55%; height: 62%;
-  pointer-events: auto;
-}
 .ctrl {
-  position: absolute; pointer-events: auto; border-radius: 50%;
+  position: absolute; z-index: 3; border-radius: 50%;
   background: rgba(255,255,255,.14); border: 2px solid rgba(255,255,255,.35);
   color: #fff; font-weight: 800; font-size: 13px;
   display: flex; align-items: center; justify-content: center; text-align: center;
   cursor: pointer;
 }
-.ctrl:active, .ctrl.pressed { background: rgba(255,255,255,.35); }
-.ctrl-fire { width: 96px; height: 96px; right: 30px; bottom: 30px; background: rgba(255,60,60,.3); border-color: #ff5a5a; }
-.ctrl-aim { width: 70px; height: 70px; right: 140px; bottom: 50px; }
-.ctrl-jump { width: 66px; height: 66px; right: 150px; bottom: 140px; }
-.ctrl-reload { width: 60px; height: 60px; right: 36px; bottom: 140px; }
-.ctrl-weapon { width: 60px; height: 60px; right: 110px; bottom: 210px; }
+.ctrl.pressed, .ctrl:active { background: rgba(255,255,255,.35); }
+.ctrl-fire { width: 96px; height: 96px; right: 24px; bottom: 24px; background: rgba(255,60,60,.3); border-color: #ff5a5a; }
+.ctrl-aim { width: 70px; height: 70px; right: 130px; bottom: 30px; }
+.ctrl-jump { width: 66px; height: 66px; right: 128px; bottom: 115px; }
+.ctrl-reload { width: 56px; height: 56px; right: 28px; bottom: 125px; }
+.ctrl-weapon { width: 56px; height: 56px; right: 28px; bottom: 195px; font-size: 11px; }
 .ctrl-buy { width: 54px; height: 54px; left: 16px; top: 60px; font-size: 22px; }
 
 /* Нижний HUD */
 #bottom-hud {
-  position: absolute; left: 0; right: 0; bottom: 8px; z-index: 4; pointer-events: none;
-  display: flex; justify-content: space-between; padding: 0 16px;
-  align-items: flex-end;
+  position: absolute; left: 50%; transform: translateX(-50%); bottom: 8px;
+  z-index: 4; pointer-events: none;
+  display: flex; gap: 10px; align-items: flex-end;
 }
-.hp-box { display: flex; align-items: center; gap: 8px; background: rgba(0,0,0,.5); padding: 6px 10px; border-radius: 8px; }
+.hp-box {
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(0,0,0,.5); padding: 6px 10px; border-radius: 8px;
+}
 .hp-label { font-weight: 800; color: #ff5a5a; }
-.hp-bar { width: 150px; height: 10px; background: #333; border-radius: 6px; overflow: hidden; }
+.hp-bar { width: 140px; height: 10px; background: #333; border-radius: 6px; overflow: hidden; }
 #hp-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #ff3b3b, #ff9a3b); transition: width .2s; }
 #hp-val { font-weight: 800; min-width: 32px; }
 .ammo-box {
-  background: rgba(0,0,0,.5); padding: 8px 14px; border-radius: 8px; text-align: right;
-  margin-right: 170px; font-weight: 700;
+  background: rgba(0,0,0,.5); padding: 8px 14px; border-radius: 8px;
+  text-align: right; font-weight: 700;
 }
 #weapon-name { font-size: 12px; opacity: .7; }
 #ammo-cur { font-size: 26px; font-weight: 900; }

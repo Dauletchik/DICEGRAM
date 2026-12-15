@@ -10,70 +10,69 @@
 </head>
 <body>
 
-<!--    -->
+<!-- Заставка поворота экрана -->
 <div id="rotate-overlay">
-  <div class="rotate-icon"></div>
-  <div class="rotate-text">,   </div>
+  <div class="rotate-icon">📱</div>
+  <div class="rotate-text">Пожалуйста, переверните телефон горизонтально</div>
 </div>
 
-<!-- =====  1:  ===== -->
+<!-- ===== ЭКРАН 1: ЛОББИ ===== -->
 <div id="lobby" class="screen active">
   <div class="lobby-top">
     <div class="profile">
-      <div class="avatar"></div>
+      <div class="avatar">🎯</div>
       <div>
         <div class="nickname" id="nickname">Player</div>
-        <div class="level">. 1</div>
+        <div class="level">Ур. 1</div>
       </div>
     </div>
     <div class="currency">
-      <span class="coin"></span>
-      <span id="coins">5000</span>
+      <span>🪙</span>
+      <span id="lobby-coins">5000</span>
     </div>
   </div>
 
   <div id="lobby-scene"></div>
 
   <div class="lobby-right">
-    <button id="btn-play" class="big-play"></button>
+    <button id="btn-play" class="big-play">ИГРАТЬ</button>
     <div class="lobby-menu">
-      <button class="small-btn"></button>
-      <button class="small-btn"></button>
-      <button class="small-btn"></button>
+      <button class="small-btn">Магазин</button>
+      <button class="small-btn">Инвентарь</button>
+      <button class="small-btn">Настройки</button>
     </div>
   </div>
 </div>
 
-<!-- =====   ===== -->
+<!-- ===== ВЫБОР РЕЖИМА ===== -->
 <div id="mode-select" class="screen">
   <div class="mode-header">
-    <button id="btn-mode-back" class="back-btn"> </button>
-    <h2> </h2>
+    <button id="btn-mode-back" class="back-btn">← Назад</button>
+    <h2>Выберите режим</h2>
   </div>
   <div class="mode-grid">
     <div class="mode-card available" id="mode-team">
-      <div class="mode-icon"></div>
-      <div class="mode-title"> </div>
-      <div class="mode-sub">5  5 �   </div>
+      <div class="mode-icon">⚔️</div>
+      <div class="mode-title">Командный бой</div>
+      <div class="mode-sub">5 на 5 · Спецназ против Террористов</div>
     </div>
     <div class="mode-card locked">
-      <div class="mode-icon"></div>
-      <div class="mode-title"> </div>
-      <div class="lock-badge"> </div>
+      <div class="mode-icon">💣</div>
+      <div class="mode-title">Закладка бомбы</div>
+      <div class="lock-badge">🔒 Скоро</div>
     </div>
     <div class="mode-card locked">
-      <div class="mode-icon"></div>
-      <div class="mode-title"> </div>
-      <div class="lock-badge"> </div>
+      <div class="mode-icon">🚩</div>
+      <div class="mode-title">Захват флага</div>
+      <div class="lock-badge">🔒 Скоро</div>
     </div>
   </div>
 </div>
 
-<!-- =====  2:  ===== -->
+<!-- ===== ЭКРАН 2: ГЕЙМПЛЕЙ ===== -->
 <div id="game" class="screen">
   <canvas id="gl"></canvas>
 
-  <!-- HUD  -->
   <div id="hud-top">
     <div class="score ct"><span>CT</span><b id="score-ct">0</b></div>
     <div class="timer" id="timer">03:00</div>
@@ -86,13 +85,13 @@
   <div id="hit-marker"></div>
   <div id="damage-flash"></div>
 
-  <!--   -->
+  <!-- Меню закупки -->
   <div id="buy-menu" class="hidden">
     <div class="buy-box">
-      <div class="buy-title"> � <span id="buy-timer">10</span></div>
+      <div class="buy-title">МАГАЗИН · <span id="buy-timer">10</span>с · $<span id="buy-money">800</span></div>
       <div class="buy-grid">
         <button class="buy-item" data-weapon="pistol">
-          <div class="bi-name"></div><div class="bi-price"></div>
+          <div class="bi-name">Пистолет</div><div class="bi-price">Бесплатно</div>
         </button>
         <button class="buy-item" data-weapon="smg">
           <div class="bi-name">MP7</div><div class="bi-price">$1200</div>
@@ -104,34 +103,31 @@
           <div class="bi-name">AWM</div><div class="bi-price">$4750</div>
         </button>
       </div>
-      <button id="buy-close" class="buy-close"></button>
+      <button id="buy-close" class="buy-close">Закрыть</button>
     </div>
   </div>
 
-  <!-- /  -->
+  <!-- Конец матча -->
   <div id="end-screen" class="hidden">
     <div class="end-box">
-      <h2 id="end-title">!</h2>
+      <h2 id="end-title">Победа!</h2>
       <p id="end-score"></p>
-      <button id="btn-again" class="big-play small"> </button>
-      <button id="btn-exit" class="small-btn"> </button>
+      <button id="btn-again" class="big-play small">Ещё раз</button>
+      <button id="btn-exit" class="small-btn">В меню</button>
     </div>
   </div>
 
-  <!--   -->
-  <div id="controls">
-    <div id="joystick-zone">
-      <div id="joystick-base"><div id="joystick-knob"></div></div>
-    </div>
-    <div id="look-zone"></div>
+  <!-- Сенсорное управление -->
+  <div id="look-zone"></div>
+  <div id="joystick-zone"></div>
+  <div id="joystick-base"><div id="joystick-knob"></div></div>
 
-    <button class="ctrl ctrl-fire" id="btn-fire"></button>
-    <button class="ctrl ctrl-aim" id="btn-aim"></button>
-    <button class="ctrl ctrl-jump" id="btn-jump"></button>
-    <button class="ctrl ctrl-reload" id="btn-reload">R</button>
-    <button class="ctrl ctrl-weapon" id="btn-weapon"></button>
-    <button class="ctrl ctrl-buy" id="btn-buy"></button>
-  </div>
+  <button class="ctrl ctrl-fire" id="btn-fire">ОГОНЬ</button>
+  <button class="ctrl ctrl-aim" id="btn-aim">ПРИЦЕЛ</button>
+  <button class="ctrl ctrl-jump" id="btn-jump">ПРЫЖОК</button>
+  <button class="ctrl ctrl-reload" id="btn-reload">R</button>
+  <button class="ctrl ctrl-weapon" id="btn-weapon">ОРУЖИЕ</button>
+  <button class="ctrl ctrl-buy" id="btn-buy">🛒</button>
 
   <div id="bottom-hud">
     <div class="hp-box">
@@ -140,13 +136,12 @@
       <div id="hp-val">100</div>
     </div>
     <div class="ammo-box">
-      <div id="weapon-name"></div>
+      <div id="weapon-name">Пистолет</div>
       <div><span id="ammo-cur">12</span> / <span id="ammo-res">36</span></div>
     </div>
   </div>
 </div>
 
-<!-- Three.js -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="game.js"></script>
 </body>

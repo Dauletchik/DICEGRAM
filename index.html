@@ -2,147 +2,187 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<title>Tactical Strike 5v5</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#10151c">
+<title>TACTICAL STRIKE</title>
 <link rel="stylesheet" href="style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+  }
+}
+</script>
 </head>
 <body>
 
-<!-- Заставка поворота экрана -->
-<div id="rotate-overlay">
-  <div class="rotate-icon">📱</div>
-  <div class="rotate-text">Пожалуйста, переверните телефон горизонтально</div>
+<div id="rotate">
+    <div class="rotate-icon">📱</div>
+    <h1>Пожалуйста, переверните телефон горизонтально</h1>
+    <p>TACTICAL STRIKE</p>
 </div>
 
-<!-- ===== ЭКРАН 1: ЛОББИ ===== -->
-<div id="lobby" class="screen active">
-  <div class="lobby-top">
-    <div class="profile">
-      <div class="avatar">🎯</div>
-      <div>
-        <div class="nickname" id="nickname">Player</div>
-        <div class="level">Ур. 1</div>
-      </div>
-    </div>
-    <div class="currency">
-      <span>🪙</span>
-      <span id="lobby-coins">5000</span>
-    </div>
-  </div>
+<div id="game">
 
-  <div id="lobby-scene"></div>
+    <div id="lobby">
+        <div class="topbar">
+            <div class="profile">
+                <div class="avatar">D</div>
+                <div>
+                    <b id="nickname">PLAYER</b>
+                    <small>Уровень 1</small>
+                </div>
+            </div>
+            <div class="balance">🪙 <span>2500</span></div>
+        </div>
 
-  <div class="lobby-right">
-    <button id="btn-play" class="big-play">ИГРАТЬ</button>
-    <div class="lobby-menu">
-      <button class="small-btn">Магазин</button>
-      <button class="small-btn">Инвентарь</button>
-      <button class="small-btn">Настройки</button>
+        <div class="lobby-info">
+            <div class="game-logo">TACTICAL<br><span>STRIKE</span></div>
+            <p>TACTICAL MULTIPLAYER EXPERIENCE</p>
+        </div>
+
+        <div class="lobby-bottom">
+            <div class="player-status">● В сети</div>
+            <button id="playButton">ИГРАТЬ <span>➜</span></button>
+        </div>
     </div>
-  </div>
+
+    <div id="modeMenu" class="hidden">
+        <div class="mode-header">
+            <button id="backButton">←</button>
+            <h2>ВЫБОР РЕЖИМА</h2>
+        </div>
+
+        <div class="mode-card active" id="teamMode">
+            <div>
+                <h2>⚔ КОМАНДНЫЙ БОЙ</h2>
+                <p>5 на 5 · До 50 убийств · 3 минуты</p>
+            </div>
+            <span>ИГРАТЬ ➜</span>
+        </div>
+
+        <div class="mode-card locked">
+            <div>
+                <h2>💣 ЗАКЛАДКА БОМБЫ</h2>
+                <p>Тактическое противостояние</p>
+            </div>
+            <span>🔒 СКОРО</span>
+        </div>
+
+        <div class="mode-card locked">
+            <div>
+                <h2>🔫 ГОНКА ВООРУЖЕНИЙ</h2>
+                <p>Сражайся и улучшай оружие</p>
+            </div>
+            <span>🔒 СКОРО</span>
+        </div>
+    </div>
+
+    <div id="gameScreen" class="hidden">
+
+        <div id="viewport"></div>
+
+        <div id="topHUD">
+            <div class="team-score blue">
+                <span>CT</span>
+                <b id="ctScore">0</b>
+            </div>
+
+            <div class="timer" id="timer">03:00</div>
+
+            <div class="team-score red">
+                <b id="tScore">0</b>
+                <span>T</span>
+            </div>
+        </div>
+
+        <div id="killFeed"></div>
+
+        <div id="crosshair">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <div id="hitmarker">×</div>
+
+        <div id="bottomHUD">
+            <div class="health">
+                <div class="health-icon">✚</div>
+                <div>
+                    <b id="hp">100</b>
+                    <div class="health-bar"><div id="hpBar"></div></div>
+                </div>
+            </div>
+
+            <div class="ammo">
+                <span>▣</span>
+                <b id="ammo">30</b>
+                <small id="weaponName">M4</small>
+            </div>
+        </div>
+
+        <div id="mobileControls">
+
+            <div id="joystick">
+                <div id="stick"></div>
+            </div>
+
+            <div id="actionButtons">
+
+                <button class="control-button" id="scope">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="8"/>
+                        <path d="M12 1v5M12 18v5M1 12h5M18 12h5"/>
+                    </svg>
+                </button>
+
+                <button class="control-button" id="jump">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 19V5M5 12l7-7 7 7"/>
+                    </svg>
+                </button>
+
+                <button class="control-button" id="reload">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M20 11a8 8 0 0 0-14-5L4 8"/>
+                        <path d="M4 3v5h5M4 13a8 8 0 0 0 14 5l2-2"/>
+                        <path d="M20 21v-5h-5"/>
+                    </svg>
+                </button>
+
+                <button class="control-button fire" id="fire">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2l3 7h-6l3-7z"/>
+                        <path d="M5 11h14v10H5z"/>
+                        <path d="M9 14h6"/>
+                    </svg>
+                </button>
+
+                <button class="control-button" id="shopButton">🛒</button>
+
+            </div>
+        </div>
+
+        <div id="shop" class="hidden">
+            <div class="shop-header">
+                <h2>АРСЕНАЛ</h2>
+                <button id="closeShop">✕</button>
+            </div>
+
+            <div id="weaponList"></div>
+        </div>
+
+        <div id="deathScreen" class="hidden">
+            <h1>ВЫ УСТРАНЕНЫ</h1>
+            <p>Возрождение через <span id="respawnTimer">3</span></p>
+        </div>
+
+        <button id="exitGame">✕</button>
+    </div>
 </div>
 
-<!-- ===== ВЫБОР РЕЖИМА ===== -->
-<div id="mode-select" class="screen">
-  <div class="mode-header">
-    <button id="btn-mode-back" class="back-btn">← Назад</button>
-    <h2>Выберите режим</h2>
-  </div>
-  <div class="mode-grid">
-    <div class="mode-card available" id="mode-team">
-      <div class="mode-icon">⚔️</div>
-      <div class="mode-title">Командный бой</div>
-      <div class="mode-sub">5 на 5 · Спецназ против Террористов</div>
-    </div>
-    <div class="mode-card locked">
-      <div class="mode-icon">💣</div>
-      <div class="mode-title">Закладка бомбы</div>
-      <div class="lock-badge">🔒 Скоро</div>
-    </div>
-    <div class="mode-card locked">
-      <div class="mode-icon">🚩</div>
-      <div class="mode-title">Захват флага</div>
-      <div class="lock-badge">🔒 Скоро</div>
-    </div>
-  </div>
-</div>
-
-<!-- ===== ЭКРАН 2: ГЕЙМПЛЕЙ ===== -->
-<div id="game" class="screen">
-  <canvas id="gl"></canvas>
-
-  <div id="hud-top">
-    <div class="score ct"><span>CT</span><b id="score-ct">0</b></div>
-    <div class="timer" id="timer">03:00</div>
-    <div class="score t"><b id="score-t">0</b><span>T</span></div>
-  </div>
-
-  <div id="hud-msg"></div>
-  <div id="kill-feed"></div>
-  <div id="crosshair"><i></i><i></i><i></i><i></i></div>
-  <div id="hit-marker"></div>
-  <div id="damage-flash"></div>
-
-  <!-- Меню закупки -->
-  <div id="buy-menu" class="hidden">
-    <div class="buy-box">
-      <div class="buy-title">МАГАЗИН · <span id="buy-timer">10</span>с · $<span id="buy-money">800</span></div>
-      <div class="buy-grid">
-        <button class="buy-item" data-weapon="pistol">
-          <div class="bi-name">Пистолет</div><div class="bi-price">Бесплатно</div>
-        </button>
-        <button class="buy-item" data-weapon="smg">
-          <div class="bi-name">MP7</div><div class="bi-price">$1200</div>
-        </button>
-        <button class="buy-item" data-weapon="rifle">
-          <div class="bi-name">AKR</div><div class="bi-price">$2700</div>
-        </button>
-        <button class="buy-item" data-weapon="sniper">
-          <div class="bi-name">AWM</div><div class="bi-price">$4750</div>
-        </button>
-      </div>
-      <button id="buy-close" class="buy-close">Закрыть</button>
-    </div>
-  </div>
-
-  <!-- Конец матча -->
-  <div id="end-screen" class="hidden">
-    <div class="end-box">
-      <h2 id="end-title">Победа!</h2>
-      <p id="end-score"></p>
-      <button id="btn-again" class="big-play small">Ещё раз</button>
-      <button id="btn-exit" class="small-btn">В меню</button>
-    </div>
-  </div>
-
-  <!-- Сенсорное управление -->
-  <div id="look-zone"></div>
-  <div id="joystick-zone"></div>
-  <div id="joystick-base"><div id="joystick-knob"></div></div>
-
-  <button class="ctrl ctrl-fire" id="btn-fire">ОГОНЬ</button>
-  <button class="ctrl ctrl-aim" id="btn-aim">ПРИЦЕЛ</button>
-  <button class="ctrl ctrl-jump" id="btn-jump">ПРЫЖОК</button>
-  <button class="ctrl ctrl-reload" id="btn-reload">R</button>
-  <button class="ctrl ctrl-weapon" id="btn-weapon">ОРУЖИЕ</button>
-  <button class="ctrl ctrl-buy" id="btn-buy">🛒</button>
-
-  <div id="bottom-hud">
-    <div class="hp-box">
-      <div class="hp-label">HP</div>
-      <div class="hp-bar"><div id="hp-fill"></div></div>
-      <div id="hp-val">100</div>
-    </div>
-    <div class="ammo-box">
-      <div id="weapon-name">Пистолет</div>
-      <div><span id="ammo-cur">12</span> / <span id="ammo-res">36</span></div>
-    </div>
-  </div>
-</div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="game.js"></script>
+<script type="module" src="game.js"></script>
 </body>
 </html>

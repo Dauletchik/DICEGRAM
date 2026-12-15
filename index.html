@@ -1,186 +1,61 @@
 <!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#101722">
-<title>TACTICAL STRIKE: WINTER</title>
-<link rel="stylesheet" href="style.css">
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>DUST DISTRICT</title><link rel="stylesheet" href="style.css"></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-fire" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="i-aim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="1.5"/></symbol>
+<symbol id="i-jump" viewBox="0 0 24 24"><path d="M12 3l8 9h-5v9H9v-9H4z" fill="currentColor"/></symbol>
+<symbol id="i-reload" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-8-5.5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 10c0 5.5-8 11-8 11z" fill="currentColor"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 11h14v10H5z" fill="currentColor"/></symbol>
+</defs></svg>
+<canvas id="c"></canvas>
 
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
-  }
-}
-</script>
-</head>
-<body>
-
-<div id="rotate">
-    <div class="phone">📱</div>
-    <h2>Пожалуйста, переверните телефон горизонтально</h2>
+<div id="menu" class="scr">
+ <div id="prof"><div id="ava">И</div><div><b id="nick">Игрок</b><small id="lvl">Уровень 7</small></div><div id="bal"></div></div>
+ <div id="mbtn"><button class="btn big" id="bPlay">ИГРАТЬ</button><button class="btn" id="bShop">Магазин</button><button class="btn" id="bSet">Настройки</button></div>
+ <div id="modes" class="panel hide"><h3>Режим игры</h3>
+  <button class="mode" id="mTdm"><b>Командный бой 5 на 5</b><small>DUST DISTRICT · 3 минуты</small></button>
+  <button class="mode off" disabled><svg><use href="#i-lock"/></svg><b>Закладка бомбы</b><small>скоро</small></button>
+  <button class="mode off" disabled><svg><use href="#i-lock"/></svg><b>Гонка вооружений</b><small>скоро</small></button>
+  <button class="mode off" disabled><svg><use href="#i-lock"/></svg><b>Свободная игра</b><small>скоро</small></button>
+  <button class="btn sm back">Назад</button></div>
+ <div id="shop" class="panel hide"><h3>Магазин оружия</h3><div id="bal2"></div><div id="shl"></div><button class="btn sm back">Назад</button></div>
 </div>
 
-<div id="lobby">
-    <header>
-        <div class="profile">
-            <div class="avatar">D</div>
-            <div>
-                <b>PLAYER</b>
-                <small>Уровень 1</small>
-            </div>
-        </div>
-        <div class="balance">🪙 2500</div>
-    </header>
+<div id="set" class="panel hide top"><h3>Настройки</h3>
+ <label>Громкость<input type="range" id="sVol" min="0" max="1" step=".05"></label>
+ <label>Чувствительность камеры<input type="range" id="sSens" min=".4" max="2.5" step=".1"></label>
+ <label>Размер кнопок<input type="range" id="sSize" min=".7" max="1.4" step=".05"></label>
+ <label>Прозрачность кнопок<input type="range" id="sOp" min=".25" max="1" step=".05"></label>
+ <label>Графика<select id="sGfx"><option value="0">Низкая</option><option value="1">Средняя</option><option value="2">Высокая</option></select></label>
+ <label>Сложность ботов<select id="sDiff"><option value="0">Лёгкий</option><option value="1">Средний</option><option value="2">Сложный</option></select></label>
+ <div class="row"><button class="btn sm" id="sReset">Сброс</button><button class="btn sm" id="sExit">Выйти в меню</button><button class="btn sm" id="sBack">Назад</button></div></div>
 
-    <div class="logo">
-        <h1>TACTICAL<br><span>STRIKE</span></h1>
-        <p>WINTER OPERATIONS</p>
-    </div>
-
-    <button id="play">ИГРАТЬ　➜</button>
+<div id="hud" class="hide">
+ <div id="top"><b id="sCT">0</b><span id="tm">3:00</span><b id="sT">0</b></div>
+ <div id="kf"></div>
+ <button id="pz" class="ib"><svg><use href="#i-pause"/></svg></button>
+ <div id="hp"><svg><use href="#i-heart"/></svg><b id="hpv">100</b></div>
+ <div id="wp"><span id="wn">USP</span><b id="am">12</b><i id="rs">/48</i></div>
+ <div id="xh"></div><div id="hm"></div><div id="dmg"></div><div id="scope"></div><div id="rsp" class="hide"></div>
+ <div id="look"></div>
+ <div id="joy"><div id="knob"></div></div>
+ <div id="btns">
+  <button class="cb" id="bFire" style="--x:0;--y:0;--s:1.35"><svg><use href="#i-fire"/></svg></button>
+  <button class="cb" id="bAim" style="--x:1.55;--y:.2;--s:1"><svg><use href="#i-aim"/></svg></button>
+  <button class="cb" id="bJump" style="--x:.35;--y:1.55;--s:1"><svg><use href="#i-jump"/></svg></button>
+  <button class="cb" id="bRel" style="--x:1.7;--y:1.5;--s:.85"><svg><use href="#i-reload"/></svg></button>
+  <button class="cb" id="bSwap" style="--x:2.5;--y:.7;--s:.85"><svg><use href="#i-swap"/></svg></button>
+ </div>
 </div>
 
-<div id="modes" class="hidden">
-    <button id="back">←</button>
-    <h1>ВЫБОР РЕЖИМА</h1>
-
-    <div class="mode selected" id="teamMode">
-        <h2>⚔ КОМАНДНЫЙ БОЙ</h2>
-        <p>5 на 5 · 3 минуты</p>
-        <b>ИГРАТЬ ➜</b>
-    </div>
-
-    <div class="mode locked">
-        <h2>💣 ЗАКЛАДКА БОМБЫ</h2>
-        <p>СКОРО 🔒</p>
-    </div>
-
-    <div class="mode locked">
-        <h2>🔫 ГОНКА ВООРУЖЕНИЙ</h2>
-        <p>СКОРО 🔒</p>
-    </div>
-</div>
-
-<div id="game" class="hidden">
-
-    <div id="viewport"></div>
-
-    <button id="exit">✕</button>
-
-    <div id="radar">
-        <canvas id="radarCanvas" width="180" height="180"></canvas>
-    </div>
-
-    <div id="scoreboard">
-        <span class="ct">CT <b id="ct">0</b></span>
-        <strong id="timer">03:00</strong>
-        <span class="terror"> <b id="terror">0</b> T</span>
-    </div>
-
-    <div id="spawnProtection" class="hidden">
-        🛡 ЗАЩИТА ПОСЛЕ ВОЗРОЖДЕНИЯ
-        <span id="protectionTime">3</span>
-    </div>
-
-    <div id="killfeed"></div>
-
-    <div id="crosshair">
-        <i></i><i></i><i></i><i></i>
-    </div>
-
-    <div id="hitmarker">✕</div>
-
-    <div id="bottom">
-
-        <div class="status">
-            <div class="status-icon">✚</div>
-            <div class="status-values">
-                <div>HP <b id="hp">100</b></div>
-                <div class="bar"><span id="hpbar"></span></div>
-                <div>ARMOR <b id="armor">100</b></div>
-                <div class="bar armorbar"><span id="armorbar"></span></div>
-            </div>
-        </div>
-
-        <div class="weapon-info">
-            <span id="weaponIcon">▣</span>
-            <div>
-                <b id="ammo">30 / 90</b>
-                <small id="weaponName">M4</small>
-            </div>
-        </div>
-    </div>
-
-    <div id="controls">
-
-        <div id="joystick">
-            <div id="stick"></div>
-        </div>
-
-        <div id="buttons">
-
-            <button id="scope" class="action">
-                <svg viewBox="0 0 24 24">
-                    <circle cx="12" cy="12" r="8"/>
-                    <path d="M12 1v5M12 18v5M1 12h5M18 12h5"/>
-                </svg>
-            </button>
-
-            <button id="jump" class="action">
-                <svg viewBox="0 0 24 24">
-                    <path d="M12 21V4M5 11l7-7 7 7"/>
-                </svg>
-            </button>
-
-            <button id="crouch" class="action">
-                <svg viewBox="0 0 24 24">
-                    <circle cx="12" cy="5" r="2"/>
-                    <path d="M5 12h14M12 8v9M7 21l5-4 5 4"/>
-                </svg>
-            </button>
-
-            <button id="reload" class="action">
-                <svg viewBox="0 0 24 24">
-                    <path d="M20 11a8 8 0 0 0-14-5L4 8"/>
-                    <path d="M4 3v5h5M4 13a8 8 0 0 0 14 5l2-2M20 21v-5h-5"/>
-                </svg>
-            </button>
-
-            <button id="shopButton" class="action">🛒</button>
-
-            <button id="fire" class="action fire">
-                <svg viewBox="0 0 24 24">
-                    <path d="M12 2l3 7H9l3-7z"/>
-                    <path d="M5 11h14v10H5z"/>
-                </svg>
-            </button>
-
-        </div>
-    </div>
-
-    <div id="shop" class="hidden">
-        <div class="shop-header">
-            <h2>АРСЕНАЛ</h2>
-            <button id="closeShop">✕</button>
-        </div>
-        <div id="weaponList"></div>
-    </div>
-
-    <div id="death" class="hidden">
-        <h1>ВЫ УСТРАНЕНЫ</h1>
-        <p>Возрождение через <b id="respawn">3</b></p>
-    </div>
-
-    <div id="end" class="hidden">
-        <h1>МАТЧ ЗАВЕРШЁН</h1>
-        <h2 id="result"></h2>
-        <button id="return">В МЕНЮ</button>
-    </div>
-
-</div>
-
-<script type="module" src="game.js"></script>
-</body>
-</html>
+<div id="end" class="scr hide"><h1 id="et"></h1><p id="es"></p><button class="btn big" id="eBtn">В меню</button></div>
+<div id="rot"><svg viewBox="0 0 64 64"><g class="ph"><rect x="22" y="8" width="20" height="40" rx="4" fill="none" stroke="#e3c89b" stroke-width="3"/><circle cx="32" cy="43" r="1.8" fill="#e3c89b"/></g></svg><p>Пожалуйста, переверните телефон горизонтально</p></div>
+<div id="toast" class="hide"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="game.js"></script>
+</body></html>
